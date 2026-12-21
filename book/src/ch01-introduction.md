@@ -137,35 +137,34 @@ The lock file fixes the package inputs. The shell sets the LLVM and GC paths,
 so it replaces the platform package-installation steps above. Bootstrap still
 installs the book's exact tool versions into `.tools`.
 
-## Why Rust
+## Why Rust?
 
 When I first wrote this book in the mid-2010s, Haskell was an appealing way to
-explain a compiler. Algebraic data types, pattern matching, and a compact syntax
-made the transformations almost read like their mathematical definitions. But
-getting from those definitions to a complete native compiler already meant
+explain a compiler. It has algebraic data types, pattern matching, and a compact
+syntax made the transformations almost read like their mathematical definitions.
+But getting from those definitions to a complete native compiler already meant
 relying on libraries whose support was thin. In my experience, that maintenance
 problem has grown worse with time.
 
-I still love Haskell's surface language. I no longer consider it a good practical
-choice for building the compiler in this book. A compiler needs maintained
-bindings, diagnostics, testing tools, packaging, and a predictable runtime as
-well as elegant tree transformations. Implicit laziness also puts extra distance
-between the program I write and its allocation and evaluation behavior. Those
-costs matter when a compiler must process large inputs reliably.
+I still love Haskell's surface language. But I no longer consider it a good
+practical choice for building the compiler in this book. A compiler needs
+maintained bindings, diagnostics, testing tools, packaging, and a predictable
+runtime as well as elegant tree transformations. Implicit laziness also puts
+extra distance between the program I write and its allocation and evaluation
+behavior. Those costs matter when a compiler must process large inputs reliably.
 
-Rust is my choice for this edition because of its much broader ecosystem and
-sustained investment in production tooling. It offers enums and pattern matching
-for our intermediate languages, explicit ownership for their storage, and direct
-access to LLVM and the native runtime. Cargo makes the chapter snapshots easy to
-build and test together. I want readers to spend their time learning compilation,
-with a toolchain they can continue using after the last chapter.
+Now, Rust is my choice for this edition because of its much broader ecosystem
+and sustained investment in production tooling. It offers enums and pattern
+matching for our intermediate languages, explicit ownership for their storage,
+and direct access to LLVM and the native runtime. Cargo makes the chapter
+snapshots easy to build and test together. I want readers to spend their time
+learning compilation, with a toolchain they can continue using after the last
+chapter.
 
 For this project, Rust is the best balance of expressive implementation code and
 practical engineering. Perhaps there will be an OCaml edition one day. For now,
 Haskell remains a language worth studying, while Rust is the language I want to
 build in.
-The original Haskell edition is preserved in the repository under the
-`haskell-edition` tag.
 
 ## Why not laziness?
 
@@ -185,10 +184,11 @@ yet that is substantial machinery to reconstruct a cost model we could have
 made explicit from the start. Chapter 5 studies the tradeoff in executable form.
 
 Delayed computation is still useful. My preferred foundation for making it
-opt-in is **call-by-push-value** (CBPV). It separates values from computations. A computation can produce a value, and a value can hold a suspended computation.
+opt-in is **call-by-push-value** (CBPV). It separates values from computations.
+A computation can produce a value, and a value can hold a suspended computation.
 Explicit thunk and force operations mark the boundary. Both call-by-value and
-call-by-name can be expressed through these smaller operations [@levy2001].
-The programmer or compiler can therefore specify where delay belongs instead
+call-by-name can be expressed through these smaller operations [@levy2001]. The
+programmer or compiler can therefore specify where delay belongs instead
 of inheriting it everywhere.
 
 CBPV does not by itself memoize a suspension. Call-by-need additionally requires
