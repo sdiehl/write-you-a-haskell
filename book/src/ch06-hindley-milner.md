@@ -314,10 +314,19 @@ machine by default. Changing inference does not change its runtime values.
 
 ## Further Reading
 
-Damas and Milner establish principal type schemes [@damas1982]. Kiselyov explains
-levels through the OCaml implementation [@kiselyov2013], building on Rémy's work
-[@remy1992]. Pierce provides a broader introduction to typing judgments and
-derivations [@pierce2002].
-
-See [my alternative writeup about just type systems](https://sdiehl.github.io/typechecker-zoo/)
-for another route through these ideas.
+- **Principal Type-Schemes for Functional Programs** [@damas1982]. This paper
+  devised the formulation and theory of principal type schemes, which guarantee
+  that Algorithm W infers the most general type a program can have.
+- **Extension of ML Type System with a Sorted Equational Theory on Types**
+  [@remy1992]. This report devised the formulation of generalization behind our
+  second implementation, which makes deciding what to generalize simpler and
+  more efficient.
+- **How OCaml Type Checker Works** [@kiselyov2013]. This article explains the
+  level-based algorithm we use, which finds the generalizable variables without
+  scanning the typing environment.
+- **Types and Programming Languages** [@pierce2002], chapter 22. This chapter
+  provides background on type reconstruction, which it develops through
+  constraints, unification, and `let` polymorphism.
+- **[Typechecker Zoo](https://sdiehl.github.io/typechecker-zoo/)**. This book
+  provides further reading on type checkers written in Rust, which range from
+  Algorithm W up to dependent types.

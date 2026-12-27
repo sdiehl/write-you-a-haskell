@@ -310,12 +310,20 @@ program.
 
 ## Further Reading
 
-- Conservative collection without compiler cooperation [@boehm1988].
-- Root discovery with compiler cooperation [@henderson2002].
-- Representation choices in a strict functional runtime [@leroy1990].
-- Eval/apply and partial applications [@marlow2004].
-- Collection algorithms and implementation tradeoffs [@gc2023].
-- Takenobu Tani's GHC (STG, Cmm, asm) Illustrated
-  ([pdf](https://takenobu-hs.github.io/downloads/haskell_ghc_illustrated.pdf)
-  / [github](https://github.com/takenobu-hs/haskell-ghc-illustrated)), for
-  GHC's heap objects, stack layout, and calling convention next to ours.
+- **The ZINC Experiment** [@leroy1990], chapter 4. This chapter describes a
+  value representation close to ours, which marks small integers with a low tag
+  bit and gives every heap block a one-word header.
+- **Making a Fast Curry** [@marlow2004]. This paper describes the eval/apply
+  calling convention that `rt_apply` implements, which builds a partial
+  application when a call supplies too few arguments.
+- **Garbage Collection in an Uncooperative Environment** [@boehm1988]. This
+  paper devised the conservative collection technique behind the collector we
+  link against, which finds pointers without help from the compiler.
+- **The Garbage Collection Handbook** [@gc2023], chapter 11. This chapter
+  provides background on the interface between a collector and its runtime,
+  which includes how roots are found with and without compiler support.
+- **[GHC (STG, Cmm, asm)
+  Illustrated](https://takenobu-hs.github.io/downloads/haskell_ghc_illustrated.pdf)**
+  ([source](https://github.com/takenobu-hs/haskell-ghc-illustrated)). This guide
+  provides further reading on GHC's runtime representation, which it draws as
+  pictures of heap objects, stack layout, and calling conventions.

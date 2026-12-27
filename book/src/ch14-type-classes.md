@@ -231,7 +231,12 @@ arrow can't be confused with the arrow leading to the alternative's body.
 
 ## Further Reading
 
-- Typing Haskell in Haskell [@jones1999].
-- Constructor classes and higher-kinded parameters [@jones1993].
-- Classes and instances in the language reference [@haskell2010].
-- The Haskell report's binding groups and instance restrictions [@haskell2010].
+- **Typing Haskell in Haskell** [@jones1999]. This paper defines the entailment
+  algorithm we use to solve class constraints, which it gives as part of a
+  complete Haskell type checker written in Haskell.
+- **A System of Constructor Classes** [@jones1993]. This paper devised the
+  formulation and theory of constructor classes, which let a class such as
+  `Functor` range over type constructors instead of types.
+- **Haskell 2010 Language Report** [@haskell2010], sections 4.3 and 4.5. These
+  sections define the class and instance rules that Fun adopts, which restrict
+  the form of instance heads and let signed bindings break dependency cycles.

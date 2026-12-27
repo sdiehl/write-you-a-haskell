@@ -207,6 +207,9 @@ now. Persistent definitions will arrive with the JIT.
 
 ## Further Reading
 
-The Haskell Report provides the lexical and scoping reference that Fun gradually
-adopts [@haskell2010]. Pierce develops the typed intermediate-language perspective
-[@pierce2002].
+- **Haskell 2010 Language Report** [@haskell2010], chapters 2 and 3. These
+  chapters define the lexical structure and expressions that Fun adopts, which
+  later chapters extend with layout, patterns, and classes.
+- **Types and Programming Languages** [@pierce2002], section 11.3. This section
+  provides background on derived forms, which are surface constructs that
+  elaborate into a smaller core language the way Fun elaborates into Core.

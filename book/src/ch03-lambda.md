@@ -356,6 +356,10 @@ ignores a failing argument to see why their answers can differ.
 
 ## Further Reading
 
-Pierce treats substitution, reduction, and nameless terms [@pierce2002].
-Felleisen and Friedman introduce the abstract-machine setting
-that we return to in Chapter 5 [@felleisen1986].
+- **Types and Programming Languages** [@pierce2002], chapters 5 and 6. These
+  chapters define the substitution and nameless representation we use, which
+  avoid variable capture and keep indices correct when a term moves under a
+  binder.
+- **Control Operators, the SECD-Machine, and the Lambda-Calculus**
+  [@felleisen1986]. This paper provides further reading on evaluating lambda
+  terms with an abstract machine, which is the approach we take in Chapter 5.

@@ -268,8 +268,19 @@ also checks that conversion hasn't changed the answer.
 
 ## Further Reading
 
-- Direct representations and continuation-based compilation [@flanagan1993].
-- Join points and shared continuations [@maurer2017].
-- The CEK machine's control, environment, and continuation [@felleisen1986].
-- Continuation-based compiler construction [@appel1992].
-- Polymorphism and type erasure [@pierce2002].
+- **The Essence of Compiling with Continuations** [@flanagan1993]. This paper
+  devised the formulation and theory of A-normal form, which gives a
+  direct-style program the benefits of a continuation-passing compiler by naming
+  every intermediate result.
+- **Compiling without Continuations** [@maurer2017]. This paper devised the
+  formulation and theory of the join points we add to ANF, which name a shared
+  continuation without making it a function value.
+- **Control Operators, the SECD-Machine, and the Lambda-Calculus**
+  [@felleisen1986]. This paper devised the CEK machine that our ANF interpreter
+  is based on, which keeps pending work in an explicit continuation.
+- **Types and Programming Languages** [@pierce2002], sections 23.6 and 23.7.
+  These sections provide background on type erasure, which removes the types
+  from System F and must respect evaluation order in a strict language.
+- **Compiling with Continuations** [@appel1992], chapters 2 and 5. These
+  chapters provide further reading on continuation-passing style, which is the
+  alternative intermediate form to ANF.

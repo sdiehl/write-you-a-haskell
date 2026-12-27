@@ -284,11 +284,19 @@ This catches a different kind of mistake from a wrong runtime branch.
 
 ## Further Reading
 
-- Decision trees and column-selection heuristics [@maranget2008].
-- Usefulness, exhaustiveness, and redundancy [@maranget2007].
-- Join points as a compiler intermediate representation [@maurer2017].
-- Source pattern and guard semantics [@haskell2010].
-
-For a standalone Rust treatment of the same matrix operations, see
-[Patternkit](https://github.com/sdiehl/patternkit). Fun keeps its implementation
-in the chapter so that the checking algorithm remains visible here.
+- **Compiling Pattern Matching to Good Decision Trees** [@maranget2008]. This
+  paper describes the compilation scheme we use, which turns a matrix of clauses
+  into a decision tree that never tests the same subterm twice.
+- **Warnings for Pattern Matching** [@maranget2007]. This paper defines the
+  usefulness algorithm we use for both warnings, which decides whether a pattern
+  can match a value that the earlier rows miss.
+- **Compiling without Continuations** [@maurer2017]. This paper devised the
+  formulation and theory of join points in a typed functional intermediate
+  language, which let several branches of a match share one body without
+  allocating a closure.
+- **Haskell 2010 Language Report** [@haskell2010], section 3.17. This section
+  defines the semantics our decision trees must preserve, which fixes the order
+  in which alternatives and guards are tried.
+- **[Patternkit](https://github.com/sdiehl/patternkit)**. This library provides
+  a standalone Rust implementation of the same matrix algorithm, which works
+  over any syntax tree.

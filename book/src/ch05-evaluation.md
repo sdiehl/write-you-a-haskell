@@ -206,7 +206,14 @@ any, you'll see.
 
 ## Further Reading
 
-Felleisen and Friedman develop the abstract-machine account [@felleisen1986].
-Pierce relates evaluation strategies, typing, and fixed points [@pierce2002].
-Appel develops the related technique of making continuations explicit during
-compilation [@appel1992]. Our ANF compiler returns to that connection later.
+- **Control Operators, the SECD-Machine, and the Lambda-Calculus**
+  [@felleisen1986]. This paper devised the formulation and theory of the CEK
+  machine we use, which evaluates a term by stepping an explicit control,
+  environment, and continuation.
+- **Types and Programming Languages** [@pierce2002], section 11.11. This section
+  defines the typing and evaluation rules for the `fix` operator we use, which
+  adds general recursion to a typed language at the cost of guaranteed
+  termination.
+- **Compiling with Continuations** [@appel1992], chapter 2. This chapter
+  provides further reading on continuation-passing style, which makes the
+  remaining work explicit in the program instead of in the machine.

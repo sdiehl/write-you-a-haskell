@@ -221,6 +221,9 @@ is still our execution engine in this chapter.
 
 ## Further Reading
 
-- The report's do expressions and monadic library [@haskell2010].
-- Higher-kinded constructor classes [@jones1993].
-- Dictionary passing and qualified types [@jones1999].
+- **Haskell 2010 Language Report** [@haskell2010], section 3.14 and chapter 7.
+  These parts define the `do` translation and `IO` interface that Fun adopts,
+  which sequence abstract actions with the monad operators.
+- **A System of Constructor Classes** [@jones1993]. This paper devised the
+  formulation and theory of constructor classes, which are what allow `Monad` to
+  be an ordinary class in the language.

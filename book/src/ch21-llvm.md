@@ -295,12 +295,20 @@ LLVM verification alone establishes neither.
 
 ## Further Reading
 
-- [Inkwell in Compiler Crates](https://sdiehl.github.io/compiler-crates/inkwell.html),
-  for building LLVM modules through Rust.
-- [LLVM Language Reference](https://llvm.org/docs/LangRef.html), especially
-  calls, phi nodes, integer overflow flags, and pointer arithmetic.
-- [LLVM tail-call implementation](https://llvm.org/docs/CodeGenerator.html#tail-call-optimization),
-  for the conditions behind a bounded-stack claim.
-- Join points and shared continuations [@maurer2017].
-- Fast application and the eval/apply boundary [@marlow2004].
-- Representation in a strict functional implementation [@leroy1990].
+- **[LLVM Language Reference](https://llvm.org/docs/LangRef.html)**. This manual
+  defines the intermediate language we generate, which includes the rules for
+  phi nodes, calls, and integer overflow.
+- **[LLVM Tail Call
+  Optimization](https://llvm.org/docs/CodeGenerator.html#tail-call-optimization)**.
+  This section defines the conditions behind our bounded-stack claim, which
+  depend on the calling convention and the target.
+- **[Inkwell in Compiler
+  Crates](https://sdiehl.github.io/compiler-crates/inkwell.html)**. This chapter
+  provides background on the Rust bindings we use, which wrap the LLVM API in
+  safer types.
+- **Compiling without Continuations** [@maurer2017]. This paper devised the
+  formulation and theory of the join points we lower here, which become basic
+  blocks with their parameters as phi nodes.
+- **Making a Fast Curry** [@marlow2004]. This paper describes the eval/apply
+  calling convention behind our unknown calls, which reach the runtime while
+  known calls jump straight to fast code.

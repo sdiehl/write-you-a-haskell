@@ -242,8 +242,16 @@ The bound measures collector work without relying on a machine-specific timer.
 
 ## Further Reading
 
-Cheney supplies the nonrecursive copying algorithm [@cheney1970]. Henderson
-explains explicit roots in an otherwise uncooperative compilation environment
-[@henderson2002]. The handbook puts copying, generations, and concurrent
-collection in context [@gc2023]. Compare the root contract with Boehm and Weiser's
-conservative approach [@boehm1988].
+- **A Nonrecursive List Compacting Algorithm** [@cheney1970]. This paper defines
+  the copying algorithm we use, which treats the copied objects as its own work
+  queue and needs no separate stack.
+- **Accurate Garbage Collection in an Uncooperative Environment**
+  [@henderson2002]. This paper defines the shadow stack technique we use, which
+  records the location of every live pointer where the collector can find and
+  update it.
+- **The Garbage Collection Handbook** [@gc2023], chapters 4 and 9. These
+  chapters provide further reading on copying and generational collection, which
+  extend the simple two-space design we build.
+- **Garbage Collection in an Uncooperative Environment** [@boehm1988]. This
+  paper describes the conservative alternative we used until now, which needs no
+  root information but cannot move an object it is unsure about.

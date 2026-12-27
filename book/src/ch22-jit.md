@@ -273,10 +273,18 @@ captured data and the machine code it points to must still be there.
 
 ## Further Reading
 
-- [Inkwell ExecutionEngine documentation](https://thedan64.github.io/inkwell/inkwell/execution_engine/struct.ExecutionEngine.html),
-  particularly symbol mappings and the safety contract of `get_function`.
-- [Inkwell in Compiler Crates](https://sdiehl.github.io/compiler-crates/inkwell.html),
-  for LLVM construction through the Rust bindings.
-- Closures, partial applications, and slow entries [@marlow2004].
-- Conservative roots and cooperation with a runtime [@boehm1988].
-- Typing and the boundary before evaluation [@pierce2002].
+- **[Inkwell
+  ExecutionEngine](https://thedan64.github.io/inkwell/inkwell/execution_engine/struct.ExecutionEngine.html)**.
+  This documentation defines the JIT interface we use, which includes symbol
+  mappings and the safety contract of `get_function`.
+- **[Inkwell in Compiler
+  Crates](https://sdiehl.github.io/compiler-crates/inkwell.html)**. This chapter
+  provides background on the Rust bindings we use, which build the module that
+  the execution engine compiles.
+- **Making a Fast Curry** [@marlow2004]. This paper provides background on how
+  closures and partial applications are entered, which explains why a saved
+  function needs its machine code to stay loaded.
+- **Garbage Collection in an Uncooperative Environment** [@boehm1988]. This
+  paper devised the conservative collection technique behind our collector,
+  which finds the heap values a session retains but knows nothing about its
+  machine code.

@@ -170,6 +170,9 @@ two declarations interchangeable.
 
 ## Further Reading
 
-- Pierce's treatment of type operators [@pierce2002].
-- The Haskell report's datatype and synonym rules [@haskell2010].
-- Higher-order type operators and System F-omega [@pierce2002].
+- **Haskell 2010 Language Report** [@haskell2010], sections 4.2 and 4.6. These
+  sections define the synonym and kind inference rules we use, which require
+  synonyms to be fully applied and default any undetermined kind to `*`.
+- **Types and Programming Languages** [@pierce2002], chapters 29 and 30. These
+  chapters provide background on type operators and System F-omega, which add
+  functions at the type level where Fun has only constructors.

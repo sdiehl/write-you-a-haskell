@@ -196,10 +196,15 @@ check of `1 / 0` is expected. Its type is `Int`, even though execution fails.
 
 ## Further Reading
 
-Pierce gives the formal progress and preservation proofs [@pierce2002].
-Damas and Milner motivate principal type schemes and polymorphic `let`,
-our next step beyond simple types [@damas1982].
-Takenobu Tani's Type Introduction Illustrated for Casual Haskellers
-([pdf](https://takenobu-hs.github.io/downloads/type_introduction_illustrated.pdf)
-/ [github](https://github.com/takenobu-hs/type-introduction-illustrated)) draws
-the same ideas as pictures, from simple types up to the extensions GHC adds.
+- **Types and Programming Languages** [@pierce2002], chapter 9. This chapter
+  provides the full proofs of progress and preservation for the simply typed
+  lambda calculus, which together show that a well-typed program does not get
+  stuck.
+- **Principal Type-Schemes for Functional Programs** [@damas1982]. This paper
+  devised the formulation and theory of principal type schemes, which let one
+  definition be used at many types and which we implement in Chapter 6.
+- **[Type Introduction Illustrated for Casual
+  Haskellers](https://takenobu-hs.github.io/downloads/type_introduction_illustrated.pdf)**
+  ([source](https://github.com/takenobu-hs/type-introduction-illustrated)). This
+  guide provides an illustrated background on types in Haskell, which runs from
+  simple types up to the extensions GHC adds.

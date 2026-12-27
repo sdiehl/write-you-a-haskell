@@ -265,7 +265,13 @@ a fixity declaration and watch which stage first changes.
 
 ## Further Reading
 
-The Report specifies layout and fixity resolution precisely [@haskell2010].
-Damas and Milner establish the principal-type property used by signature checks
-[@damas1982]. Pierce develops the distinction between polymorphic types and their
-instances in a broader type-theoretic setting [@pierce2002].
+- **Haskell 2010 Language Report** [@haskell2010], sections 2.7, 10.3 and 10.6.
+  These sections define the layout and fixity rules we use, which turn
+  indentation into braces and semicolons and regroup flat operator chains by
+  precedence.
+- **Types and Programming Languages** [@pierce2002], section 22.2. This section
+  provides background on the two readings of a type variable, which correspond
+  to the flexible variables we solve and the rigid ones a signature introduces.
+- **Principal Type-Schemes for Functional Programs** [@damas1982]. This paper
+  devised the formulation and theory of principal type schemes, which let us
+  check a signature by comparing it with the inferred scheme.

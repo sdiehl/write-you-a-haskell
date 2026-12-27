@@ -232,5 +232,10 @@ trace corpus. `cargo test --test native` includes the allocation-count contract.
 
 ## Further Reading
 
-- Transformation and cost reasoning in a compiler [@appel1992].
-- Value representation in a strict functional implementation [@leroy1990].
+- **Compiling with Continuations** [@appel1992], chapters 6 and 7. These
+  chapters provide background on simplifying a functional intermediate language,
+  which includes when expanding a function at its call site preserves work and
+  code size.
+- **The ZINC Experiment** [@leroy1990], chapter 4. This chapter provides
+  background on uniform value representation, which is what our representation
+  facts let the compiler avoid inside a function.

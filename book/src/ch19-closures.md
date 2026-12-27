@@ -251,7 +251,12 @@ that a long tail-recursive sum keeps a bounded number of pending continuations.
 
 ## Further Reading
 
-- Eval/apply, partial application, and calling conventions [@marlow2004].
-- Closure conversion in a complete compiler [@appel1992].
-- Strict functional implementation and value representation [@leroy1990].
-- Local joins versus first-class continuations [@maurer2017].
+- **Making a Fast Curry** [@marlow2004]. This paper describes the eval/apply
+  calling convention we use, which has the caller compare the number of
+  arguments with the arity of an unknown function.
+- **Compiling with Continuations** [@appel1992], chapter 10. This chapter
+  provides background on closure conversion, which turns nested functions into
+  closed code paired with a record of captured variables.
+- **The ZINC Experiment** [@leroy1990], chapter 3. This chapter provides further
+  reading on the opposite convention, which pushes arguments on a stack and lets
+  the called function check how many it received.

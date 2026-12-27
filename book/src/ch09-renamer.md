@@ -189,6 +189,9 @@ together.
 
 ## Further Reading
 
-The Haskell Report describes binding groups and dependency analysis [@haskell2010].
-Pierce supplies the underlying treatment of variables, scope, and binding
-[@pierce2002].
+- **Haskell 2010 Language Report** [@haskell2010], section 4.5. This section
+  defines the dependency analysis we use, which splits bindings into mutually
+  recursive groups and infers types for them in dependency order.
+- **Types and Programming Languages** [@pierce2002], chapter 6. This chapter
+  provides background on nameless terms, which are the alternative to our unique
+  binding identities for keeping shadowed variables apart.

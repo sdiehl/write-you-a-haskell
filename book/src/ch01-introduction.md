@@ -338,11 +338,17 @@ There is no compiler pass to dump in Chapter 1.
 
 ## Further Reading
 
-The Haskell Report is the language reference [@haskell2010]. Pierce introduces
-the operational and typing judgments we will use [@pierce2002]. Kiselyov connects
-type generalization with dependency tracking, preparing for Chapter 6
-[@kiselyov2013].
-When you want to compare our choices with the real thing, Takenobu Tani's
-GHC Reading Guide ([pdf](https://takenobu-hs.github.io/downloads/haskell_ghc_reading_guide.pdf)
-/ [github](https://github.com/takenobu-hs/haskell-ghc-reading-guide)) is a map
-of the GHC source tree and its pipeline.
+- **Haskell 2010 Language Report** [@haskell2010]. This report defines the
+  language that Fun takes its syntax and typing from, which is lazy where Fun is
+  strict.
+- **Types and Programming Languages** [@pierce2002], chapters 3 and 8. These
+  chapters provide background on operational semantics and typing rules, which
+  are the notation we use to describe every language in this book.
+- **How OCaml Type Checker Works** [@kiselyov2013]. This article provides
+  background on the inference algorithm we build in Chapter 6, which treats type
+  generalization as a form of dependency tracking.
+- **[GHC Reading
+  Guide](https://takenobu-hs.github.io/downloads/haskell_ghc_reading_guide.pdf)**
+  ([source](https://github.com/takenobu-hs/haskell-ghc-reading-guide)). This
+  guide provides further reading on GHC itself, which it presents as a map of
+  the source tree and the compilation pipeline.

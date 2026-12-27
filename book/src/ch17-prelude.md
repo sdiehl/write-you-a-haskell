@@ -218,7 +218,9 @@ explain a library definition more clearly than a long ordinary input.
 
 ## Further Reading
 
-- Standard derived instances and the Prelude [@haskell2010].
-- Instance contexts and entailment [@jones1999].
-- Classes and derived instances in the Haskell Report [@haskell2010].
-- Operational semantics and evaluation strategies [@pierce2002].
+- **Haskell 2010 Language Report** [@haskell2010], chapters 9 and 11. These
+  chapters define the standard Prelude and the derived instances we adapt, which
+  are generated from the shape of a datatype declaration.
+- **Typing Haskell in Haskell** [@jones1999]. This paper defines the entailment
+  algorithm we use to check derived instances, which decides whether an instance
+  context supplies every constraint its fields need.

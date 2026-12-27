@@ -221,7 +221,13 @@ though the final fields are stored in declaration order.
 
 ## Further Reading
 
-The Haskell Report describes traditional record construction, update, and selector
-functions [@haskell2010]. GHC proposal 282 motivates record-dot syntax and its
-relationship to overloaded field access [@recorddot]. Pierce develops structural
-record typing, a useful comparison with Fun's nominal choice [@pierce2002].
+- **Record Dot Syntax** [@recorddot]. This proposal defines the GHC extension
+  our surface syntax resembles, which resolves `r.x` through an overloaded
+  `HasField` constraint where Fun picks a concrete record.
+- **Haskell 2010 Language Report** [@haskell2010], section 3.15. This section
+  defines the record construction, update, and selection that Fun departs from,
+  which turns every field into a top-level selector function.
+- **Types and Programming Languages** [@pierce2002], sections 11.8 and 19.3.
+  These sections provide background on record types and on nominal and
+  structural typing, which is the distinction behind our choice of nominal
+  records.

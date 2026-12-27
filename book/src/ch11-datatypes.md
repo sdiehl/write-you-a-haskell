@@ -246,7 +246,16 @@ successful tree traversal might miss.
 
 ## Further Reading
 
-The Haskell Report specifies datatype declarations, patterns, guards, and local
-scopes [@haskell2010]. Pierce develops the connection between data introductions
-and eliminations [@pierce2002]. Maranget's papers explain the later steps of warning
-analysis and decision-tree compilation [@maranget2007; @maranget2008].
+- **Haskell 2010 Language Report** [@haskell2010], sections 3.17 and 4.2. These
+  sections define the datatype declarations and pattern matching that Fun
+  adopts, which try alternatives from top to bottom and fall through when every
+  guard fails.
+- **Types and Programming Languages** [@pierce2002], section 11.10 and chapter
+  20. These parts provide background on variants and recursive types, which are
+  the two ideas an algebraic datatype combines.
+- **Warnings for Pattern Matching** [@maranget2007]. This paper defines the
+  algorithm we use for match warnings in Chapter 16, which detects missing cases
+  and useless clauses.
+- **Compiling Pattern Matching to Good Decision Trees** [@maranget2008]. This
+  paper describes the compilation scheme we use in Chapter 16, which turns the
+  rows of a match into a decision tree.

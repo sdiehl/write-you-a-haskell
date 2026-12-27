@@ -267,6 +267,13 @@ It should reject the term before evaluation.
 
 ## Further Reading
 
-Girard's thesis and Reynolds's paper are the original sources for explicit
-polymorphism [@girard1972; @reynolds1974]. Pierce develops System F's typing and
-substitution rules [@pierce2002].
+- **Interprétation fonctionnelle et élimination des coupures de l'arithmétique
+  d'ordre supérieur** [@girard1972]. This thesis devised the formulation and
+  theory of System F, the calculus behind our Core, which makes abstraction over
+  types an explicit part of a term.
+- **Towards a Theory of Type Structure** [@reynolds1974]. This paper
+  independently devised the same calculus from the programming side, which it
+  calls the polymorphic lambda calculus.
+- **Types and Programming Languages** [@pierce2002], chapter 23. This chapter
+  provides background on System F, which includes the typing rules for type
+  abstraction and type application that Core Lint checks.

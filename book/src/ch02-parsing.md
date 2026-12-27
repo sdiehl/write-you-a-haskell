@@ -228,6 +228,9 @@ Use `dump --pass=tokens` to inspect lexer spans.
 
 ## Further Reading
 
-Pierce separates syntax and semantics carefully [@pierce2002]. The Haskell
-Report specifies a much larger concrete syntax and fixity-resolution procedure
-[@haskell2010].
+- **Types and Programming Languages** [@pierce2002], chapter 3. This chapter
+  provides background on separating syntax from evaluation, which it
+  demonstrates on a small language of arithmetic and boolean expressions.
+- **Haskell 2010 Language Report** [@haskell2010], chapters 3 and 10. These
+  chapters define the full expression grammar that Fun grows toward, which
+  leaves operator precedence to a separate resolution step.
